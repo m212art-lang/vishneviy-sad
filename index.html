@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Вишнёвый сад — Сад как время</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Cormorant+SC:wght@300;400&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{background:#0d1f0e;color:#e8e0cc;font-family:'Cormorant Garamond',Georgia,serif;overflow-x:hidden;min-height:100vh}
+body::before{content:'';position:fixed;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(40,80,30,.15) 0%,transparent 70%);top:-100px;right:-80px;pointer-events:none;z-index:0}
+body::after{content:'';position:fixed;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(30,60,25,.12) 0%,transparent 70%);bottom:0;left:-60px;pointer-events:none;z-index:0}
+.stars{position:fixed;inset:0;pointer-events:none;z-index:0}
+.star{position:absolute;background:#e8e0cc;border-radius:50%;animation:tw ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.04}50%{opacity:.32}}
+.petals{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.fp{position:absolute;border-radius:60% 20% 60% 20%;animation:ffall linear infinite;opacity:0}
+@keyframes ffall{0%{transform:translateY(-20px) rotate(0deg) translateX(0);opacity:0}8%{opacity:.4}92%{opacity:.18}100%{transform:translateY(110vh) rotate(380deg) translateX(35px);opacity:0}}
+.fl{position:absolute;animation:lfall linear infinite;opacity:0}
+@keyframes lfall{0%{transform:translateY(-24px) rotate(0deg) translateX(0);opacity:0}10%{opacity:.35}90%{opacity:.15}100%{transform:translateY(112vh) rotate(-300deg) translateX(-50px);opacity:0}}
+.fd{position:absolute;border-radius:50%;background:#e8e0cc;animation:dfall linear infinite;opacity:0}
+@keyframes dfall{0%{transform:translateY(-10px) translateX(0);opacity:0}15%{opacity:.5}85%{opacity:.2}100%{transform:translateY(108vh) translateX(20px);opacity:0}}
+.fq{position:absolute;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;color:#8a8068;white-space:normal;pointer-events:none;animation:qfall linear forwards;opacity:0;line-height:1.5;text-align:center}
+.fq-author{display:block;font-family:'Cormorant SC',Georgia,serif;font-style:normal;font-size:.6em;letter-spacing:.15em;color:#5a5040;margin-top:.3rem;text-transform:uppercase}
+@keyframes qfall{0%{transform:translateY(-30px) translateX(0);opacity:0}6%{opacity:.55}50%{opacity:.55}94%{opacity:0}100%{transform:translateY(105vh) translateX(15px);opacity:0}}
+.pg{position:relative;z-index:2;min-height:100vh}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:.85rem 2.5rem;background:rgba(13,31,14,.92);backdrop-filter:blur(10px);border-bottom:.5px solid #1e3a1a}
+.nav-logo{font-family:'Cormorant SC',Georgia,serif;font-weight:300;font-size:13px;letter-spacing:.2em;color:#b0a888;text-decoration:none;text-transform:uppercase}
+.nav-links{display:flex;gap:2rem}
+.nav-links a{font-family:'Cormorant SC',Georgia,serif;font-weight:300;font-size:10px;letter-spacing:.28em;color:#5a5040;text-decoration:none;text-transform:uppercase;transition:color .3s}
+.nav-links a:hover,.nav-links a.active{color:#e8e0cc}
+.sep{display:flex;align-items:center;margin:2.5rem auto;max-width:440px;padding:0 2rem}
+.sl{flex:1;height:.5px;background:#1e3a1a}.sc{padding:0 1rem;color:#3a6632;font-size:13px}
+.orn{display:flex;align-items:center;justify-content:center;gap:.8rem;margin-bottom:2rem}
+.ol{flex:1;max-width:60px;height:.5px;background:#3a3020}.oc{font-size:15px;color:#3a6632}
+.eyebrow{font-family:'Cormorant SC',Georgia,serif;font-weight:300;font-size:10px;color:#5a5040;letter-spacing:.45em;text-transform:uppercase;margin-bottom:1.3rem}
+.section-label{font-family:'Cormorant SC',Georgia,serif;font-weight:300;font-size:10px;letter-spacing:.4em;color:#5a5040;text-transform:uppercase;text-align:center;margin-bottom:1.8rem}
+.framed{border:.5px solid #1e3a1a;padding:2.5rem 2.5rem 2rem;position:relative;background:rgba(255,255,255,.012)}
+.vc{position:absolute;width:13px;height:13px;border-color:#3a6632;border-style:solid}
+.vc-tl{top:-1px;left:-1px;border-width:1px 0 0 1px}.vc-tr{top:-1px;right:-1px;border-width:1px 1px 0 0}
+.vc-bl{bottom:-1px;left:-1px;border-width:0 0 1px 1px}.vc-br{bottom:-1px;right:-1px;border-width:0 1px 1px 0}
+.btn{display:inline-block;font-family:'Cormorant SC',Georgia,serif;font-weight:300;font-size:11px;letter-spacing:.35em;text-transform:uppercase;color:#e8e0cc;border:.5px solid #2d4f28;padding:1.1rem 3.5rem;cursor:pointer;background:transparent;transition:all .4s;text-decoration:none}
+.btn:hover{border-color:#3a6632;background:rgba(45,79,40,.15)}
+footer{position:relative;z-index:2;text-align:center;padding:2rem 2rem 3rem;border-top:.5px solid #1e3a1a}
+.footer-quote{font-style:italic;font-size:13px;color:#3a3020;margin-top:1.2rem}
+/* COUNTDOWN */
+.countdown-section{max-width:480px;margin:0 auto 0;padding:0 2rem;text-align:center}
+.cd-label{font-family:'Cormorant SC',Georgia,serif;font-weight:300;font-size:10px;letter-spacing:.35em;color:#5a5040;text-transform:uppercase;margin-bottom:1rem}
+.cd-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:#1e3a1a}
+.cd-cell{background:#111f10;padding:1.2rem .5rem}
+.cd-num{font-family:'Cormorant Garamond',Georgia,serif;font-weight:300;font-size:38px;color:#e8e0cc;line-height:1}
+.cd-unit{font-family:'Cormorant SC',Georgia,serif;font-size:9px;letter-spacing:.2em;color:#5a5040;text-transform:uppercase;margin-top:.3rem;display:block}
+.cd-event{font-style:italic;font-size:14px;color:#b0a888;margin-top:1rem}
+/* GALLERY */
+.gallery-section{max-width:680px;margin:0 auto 2.5rem;padding:0 2rem}
+.gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.gal-item{aspect-ratio:1;background:#111f10;border:.5px solid #1e3a1a;position:relative;overflow:hidden;cursor:pointer;transition:border-color .3s}
+.gal-item:hover{border-color:#3a6632}
+.gal-item img{width:100%;height:100%;object-fit:cover;display:block}
+.gal-item img[src=""]{display:none}
+.gal-placeholder{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:.5rem}
+.gal-ph-icon{font-size:18px;color:#2d4f28;margin-bottom:.4rem}
+.gal-ph-text{font-family:'Cormorant SC',Georgia,serif;font-size:8px;letter-spacing:.15em;color:#3a3020;text-transform:uppercase;line-height:1.5}
+.gal-item.has-img .gal-placeholder{display:none}
+.gallery-note{text-align:center;font-style:italic;font-size:13px;color:#3a3020;margin-top:1.2rem}
+.video-section{max-width:680px;margin:0 auto 2.5rem;padding:0 2rem}
+.video-wrap{position:relative;width:100%;aspect-ratio:16/9;background:#111f10;border:.5px solid #1e3a1a}
+.video-wrap iframe{position:absolute;inset:0;width:100%;height:100%}
+/* HERO */
+.hero{text-align:center;padding:8rem 2rem 2.5rem}
+.title-big{font-family:'Cormorant SC',Georgia,serif;font-weight:400;font-size:clamp(44px,9vw,82px);line-height:.93;color:#e8e0cc;letter-spacing:.05em;text-transform:uppercase}
+.title-it{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:300;font-size:clamp(52px,10vw,92px);color:#e8e0cc;display:block;letter-spacing:-.01em;margin-top:-.15rem}
+.tagline{max-width:440px;margin:2rem auto 0;font-style:italic;font-size:17px;color:#b0a888;line-height:1.85}
+.tagline strong{font-style:normal;font-weight:300;color:#e8e0cc;display:block;font-size:19px;margin-bottom:.4rem;font-family:'Cormorant SC',Georgia,serif;letter-spacing:.08em}
+/* MANIFESTO */
+.manifesto{max-width:500px;margin:0 auto 2.5rem;padding:0 2rem;text-align:center}
+.m-line{font-size:19px;line-height:2.1;color:#b0a888;font-style:italic}
+.m-line span{color:#e8e0cc;font-style:normal}
+.m-accent{font-family:'Cormorant SC',Georgia,serif;font-size:10px;letter-spacing:.25em;color:#5a5040;text-transform:uppercase;margin-top:1.4rem;display:block}
+/* TIMELINE */
+.tl-section{max-width:620px;margin:0 auto 2.5rem;padding:0 2rem}
+.tl-item{display:grid;grid-template-columns:72px 1px 1fr}
+.tl-left{padding:1.6rem 1.2rem 1.6rem 0;text-align:right}
+.tl-num{font-family:'Cormorant Garamond',Georgia,serif;font-weight:300;font-size:50px;line-height:1;color:#2d4f28;transition:color .4s}
+.tl-item:hover .tl-num{color:#3a6632}
+.tl-month{font-family:'Cormorant SC',Georgia,serif;font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:#5a5040;display:block;margin-top:-.15rem}
+.tl-line{width:1px;background:#1e3a1a;position:relative}
+.tl-dot{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:7px;height:7px;border-radius:50%;background:#2d4f28;border:.5px solid #3a6632;transition:background .4s}
+.tl-item:hover .tl-dot{background:#3a6632}
+.tl-right{padding:1.6rem 0 1.6rem 1.4rem}
+.tl-act{font-family:'Cormorant SC',Georgia,serif;font-size:9px;letter-spacing:.25em;text-transform:uppercase;color:#5a5040;margin-bottom:.3rem}
+.tl-name{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:22px;color:#e8e0cc;line-height:1.1;margin-bottom:.35rem}
+.tl-desc{font-size:14px;color:#5a5040;line-height:1.6;font-style:italic}
+.tl-date{font-family:'Cormorant SC',Georgia,serif;font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:#3a6632;margin-top:.45rem;display:block}
+.tl-item.dim .tl-num{font-size:26px;padding-top:.9rem}
+.tl-item.dim .tl-name{color:#b0a888}
+.tl-item.dim .tl-desc{color:#3a3020}
+/* PILLARS */
+.pillars-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:#1e3a1a}
+.pill{background:#111f10;padding:1.8rem .9rem 1.6rem;text-align:center;transition:background .4s;text-decoration:none;display:block}
+.pill:hover{background:#1a3018}
+.pill-sym{font-size:22px;color:#2d4f28;margin-bottom:.6rem;display:block;transition:color .4s;line-height:1}
+.pill:hover .pill-sym{color:#3a6632}
+.pill-name{font-family:'Cormorant SC',Georgia,serif;font-weight:300;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#b0a888;margin-bottom:.4rem}
+.pill-desc{font-size:12px;color:#5a5040;line-height:1.5;font-style:italic}
+/* VISION */
+.vis-text{font-size:20px;font-style:italic;line-height:1.85;color:#b0a888;text-align:center}
+.vis-text em{font-style:normal;color:#e8e0cc}
+.vis-sub{font-family:'Cormorant SC',Georgia,serif;font-size:10px;letter-spacing:.28em;color:#5a5040;text-transform:uppercase;margin-top:1.4rem;display:block;text-align:center}
+/* SUPPORT */
+.sup-header{padding:1.6rem 2rem;text-align:center;border-bottom:.5px solid #1e3a1a}
+.sup-title{font-family:'Cormorant SC',Georgia,serif;font-weight:300;font-size:11px;letter-spacing:.35em;text-transform:uppercase;color:#e8e0cc;margin-bottom:.45rem}
+.sup-sub{font-style:italic;font-size:15px;color:#5a5040;line-height:1.6}
+.sup-tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#1e3a1a}
+.tier{background:#111f10;padding:1.6rem .9rem 1.4rem;text-align:center;transition:background .4s;text-decoration:none;display:block}
+.tier:hover{background:#1a3018}
+.tier-icon{font-size:18px;color:#2d4f28;margin-bottom:.5rem;display:block;line-height:1;transition:color .4s}
+.tier:hover .tier-icon{color:#3a6632}
+.tier-name{font-family:'Cormorant SC',Georgia,serif;font-weight:300;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#b0a888;margin-bottom:.35rem}
+.tier-role{font-size:13px;font-style:italic;color:#5a5040;line-height:1.4;margin-bottom:.35rem}
+.tier-benefit{font-size:11px;color:#3a3020;line-height:1.45;font-style:italic}
+.sup-cta{padding:1.5rem 2rem;text-align:center;border-top:.5px solid #1e3a1a}
+.sup-cta p{font-style:italic;font-size:15px;color:#5a5040;line-height:1.7}
+.sup-cta em{font-style:normal;color:#b0a888}
+</style>
+</head>
+<body>
+<div class="stars" id="st"></div>
+<div class="petals" id="pt"></div>
+<nav>
+  <a href="index.html" class="nav-logo">Вишнёвый сад</a>
+  <div class="nav-links">
+    <a href="проект.html">О проекте</a>
+    <a href="персонажи.html">Лица</a>
+    <a href="поддержать.html">Поддержать</a>
+    <a href="войти.html">Войти в сад</a>
+  </div>
+</nav>
+<div class="pg">
+  <div class="hero">
+    <div class="orn"><div class="ol"></div><div class="oc">✦</div><div class="ol"></div></div>
+    <p class="eyebrow">А. П. Чехов · 1903 · исследование времени</p>
+    <h1><div class="title-big">Вишнёвый</div><div class="title-it">Сад</div></h1>
+    <p style="font-family:'Cormorant SC',Georgia,serif;font-weight:300;font-size:13px;color:#5a5040;letter-spacing:.28em;text-transform:uppercase;margin-top:.7rem">Сад как время</p>
+    <div class="tagline"><strong>Годовая живая игра</strong>Мы берём обстоятельства, которые Чехов описал 123 года назад — и проживаем их в реальном мире, в реальном времени.</div>
+  </div>
+  <div class="countdown-section">
+    <p class="cd-label">До следующего действия</p>
+    <div class="cd-grid">
+      <div class="cd-cell"><div class="cd-num" id="cd-days">00</div><span class="cd-unit">Дней</span></div>
+      <div class="cd-cell"><div class="cd-num" id="cd-hours">00</div><span class="cd-unit">Часов</span></div>
+      <div class="cd-cell"><div class="cd-num" id="cd-mins">00</div><span class="cd-unit">Минут</span></div>
+      <div class="cd-cell"><div class="cd-num" id="cd-secs">00</div><span class="cd-unit">Секунд</span></div>
+    </div>
+    <p class="cd-event">II действие · Поле · 25–26 июля 2026</p>
+  </div>
+  <div style="text-align:center;margin-top:1.5rem;padding:0 2rem">
+    <a href="https://postrealism.timepad.ru/event/4075691/" target="_blank" style="display:inline-block;font-family:'Cormorant SC',Georgia,serif;font-weight:300;font-size:12px;letter-spacing:.35em;text-transform:uppercase;color:#e8e0cc;border:.5px solid #3a6632;padding:1rem 3rem;text-decoration:none;background:rgba(45,79,40,.15)">Купить билет →</a>
+  </div>
+  <div class="sep"><div class="sl"></div><div class="sc">✦</div><div class="sl"></div></div>
+  <div class="manifesto">
+    <p class="m-line"><span>Отыгрываем</span> каждое действие в свой сезон.<br><span>Транслируем</span> в реальном времени.<br><span>Записываем</span> — получаем фильм.<br><span>Продаём</span> реальный сад на реальном аукционе.</p>
+    <span class="m-accent">Это случается один раз в год</span>
+  </div>
+  <div class="sep"><div class="sl"></div><div class="sc">✦</div><div class="sl"></div></div>
+  <div class="tl-section">
+    <p class="section-label">Год игры</p>
+    <div class="tl-item dim"><div class="tl-left"><div class="tl-num">⟵</div><span class="tl-month">До</span></div><div class="tl-line"><div class="tl-dot"></div></div><div class="tl-right"><div class="tl-act">Предыстория</div><div class="tl-name">Париж</div><div class="tl-desc">Аня едет к маме и забирает Раневскую домой после лет за границей</div><span class="tl-date">До начала пьесы</span></div></div>
+    <div class="tl-item"><div class="tl-left"><div class="tl-num">I</div><span class="tl-month">Май</span></div><div class="tl-line"><div class="tl-dot"></div></div><div class="tl-right"><div class="tl-act">Действие первое</div><div class="tl-name">Возвращение</div><div class="tl-desc">Раневская возвращается в имение. Комната, которую до сих пор называют детской. Сад в цвету. Лопахин предупреждает об аукционе — никто не слышит</div><span class="tl-date">Май · Детская комната</span></div></div>
+    <div class="tl-item"><div class="tl-left"><div class="tl-num">II</div><span class="tl-month">Июль</span></div><div class="tl-line"><div class="tl-dot"></div></div><div class="tl-right"><div class="tl-act">Действие второе</div><div class="tl-name">Поле</div><div class="tl-desc">В открытом поле. Старая часовня. Угроза торгов становится реальной. Трофимов говорит о будущем. Никто не принимает решений</div><span class="tl-date">Июль · В открытом поле</span></div></div>
+    <div class="tl-item"><div class="tl-left"><div class="tl-num">III</div><span class="tl-month">Август</span></div><div class="tl-line"><div class="tl-dot"></div></div><div class="tl-right"><div class="tl-act">Действие третье</div><div class="tl-name">Бал и аукцион</div><div class="tl-desc">Бал в доме — и в тот же вечер аукцион. Лопахин покупает сад. Раневская узнаёт об этом во время танцев. Реальный сад продаётся на реальных торгах</div><span class="tl-date">22 августа · Аукцион и бал</span></div></div>
+    <div class="tl-item"><div class="tl-left"><div class="tl-num">IV</div><span class="tl-month">Ноябрь</span></div><div class="tl-line"><div class="tl-dot"></div></div><div class="tl-right"><div class="tl-act">Действие четвёртое</div><div class="tl-name">Отъезд</div><div class="tl-desc">Все уезжают. Дом запирают. Фирс остаётся один — о нём забыли. Слышится стук топора в вишнёвом саду</div><span class="tl-date">Ноябрь · Прощание</span></div></div>
+    <div class="tl-item dim"><div class="tl-left"><div class="tl-num">⟶</div><span class="tl-month">После</span></div><div class="tl-line"><div class="tl-dot"></div></div><div class="tl-right"><div class="tl-act">Художественный итог</div><div class="tl-name">Фильм</div><div class="tl-desc">Не экранизация. Документальное кино о прожитом годе — то, что мы получаем в финале после продажи сада. Каждый год новый сад, новый фильм, новый мир</div><span class="tl-date">Финал сезона</span></div></div>
+  </div>
+  <div class="sep"><div class="sl"></div><div class="sc">✦</div><div class="sl"></div></div>
+  <div class="video-section">
+    <div class="video-wrap">
+      <iframe
+        src="https://www.youtube.com/embed/OOtrIRAlqu8?rel=0&modestbranding=1&color=white"
+        title="Вишнёвый сад — репетиция"
+        frameborder="0"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        allowfullscreen>
+      </iframe>
+    </div>
+  </div>
+  <div class="sep"><div class="sl"></div><div class="sc">✦</div><div class="sl"></div></div>
+  <div style="max-width:620px;margin:0 auto 2.5rem;padding:0 2rem">
+    <p class="section-label">Что это за проект</p>
+    <div class="pillars-grid">
+      <a href="проект.html" class="pill"><span class="pill-sym">◉</span><div class="pill-name">Спектакль</div><div class="pill-desc">Живая игра с реальными людьми</div></a>
+      <a href="проект.html" class="pill"><span class="pill-sym">⬡</span><div class="pill-name">Аукцион</div><div class="pill-desc">Реальный сад продаётся 22 августа</div></a>
+      <a href="проект.html" class="pill"><span class="pill-sym">▷</span><div class="pill-name">Фильм</div><div class="pill-desc">Документальное кино — итог года</div></a>
+      <a href="проект.html" class="pill"><span class="pill-sym">◈</span><div class="pill-name">Жизнь</div><div class="pill-desc">Исследование чеховского времени</div></a>
+    </div>
+  </div>
+  <div class="sep"><div class="sl"></div><div class="sc">✦</div><div class="sl"></div></div>
+  <div style="max-width:500px;margin:0 auto 2.5rem;padding:0 2rem">
+    <div class="framed"><div class="vc vc-tl"></div><div class="vc vc-tr"></div><div class="vc vc-bl"></div><div class="vc vc-br"></div>
+      <p class="vis-text">Мы хотим, чтобы <em>каждый год</em><br>по всему миру<br>цвели <em>вишнёвые сады</em></p>
+      <span class="vis-sub">Новаторский проект · исследование чеховского времени</span>
+    </div>
+  </div>
+  <div class="sep"><div class="sl"></div><div class="sc">✦</div><div class="sl"></div></div>
+  <div style="max-width:620px;margin:0 auto 2.5rem;padding:0 2rem">
+    <div class="framed"><div class="vc vc-tl"></div><div class="vc vc-tr"></div><div class="vc vc-bl"></div><div class="vc vc-br"></div>
+      <div class="sup-header"><div class="sup-title">Поддержать проект</div><p class="sup-sub">Вишнёвый сад существует, пока в него верят.<br>Стань частью этого года.</p></div>
+      <div class="sup-tiers">
+        <a href="зритель.html" class="tier"><span class="tier-icon">✦</span><div class="tier-name">Зритель</div><div class="tier-role">Прямой эфир из реального мира</div><div class="tier-benefit">Трансляция всех четырёх действий</div></a>
+        <a href="участник.html" class="tier"><span class="tier-icon">✦✦</span><div class="tier-name">Участник</div><div class="tier-role">Войти в историю как соучастник</div><div class="tier-benefit">Имя в титрах фильма. Закрытые материалы</div></a>
+        <a href="покупатель.html" class="tier"><span class="tier-icon">✦✦✦</span><div class="tier-name">Покупатель</div><div class="tier-role">Участие в аукционе 22 августа</div><div class="tier-benefit">Стать владельцем реального сада</div></a>
+      </div>
+      <div class="sup-cta"><p>Этот сад цветёт один раз в год.<br><em>Напиши нам — и мы расскажем, как войти.</em></p></div>
+    </div>
+  </div>
+  <div style="text-align:center;padding:2.5rem 2rem 4rem">
+    <a href="войти.html" class="btn">Войти в сад</a>
+  </div>
+  <footer>
+    <div style="display:flex;justify-content:space-between;max-width:620px;margin:0 auto 1.2rem">
+      <div style="font-family:'Cormorant SC',Georgia,serif;font-size:9px;letter-spacing:.2em;color:#5a5040;text-transform:uppercase;line-height:1.6">Мастерская В. М. Фильштинского<br>Санкт-Петербург</div>
+      <div style="font-family:'Cormorant SC',Georgia,serif;font-size:9px;letter-spacing:.2em;color:#5a5040;text-transform:uppercase;line-height:1.6;text-align:right">Режиссёр<br>Кристина Эль Райти</div>
+    </div>
+    <p class="footer-quote">«Слышится отдалённый звук, точно с неба, звук лопнувшей струны…»</p>
+  </footer>
+</div>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  var st=document.getElementById("st");
+  if(st){for(var i=0;i<55;i++){var s=document.createElement("div");s.className="star";var z=Math.random()<.08?2:1;s.style.cssText="width:"+z+"px;height:"+z+"px;top:"+(Math.random()*100)+"%;left:"+(Math.random()*100)+"%;animation-duration:"+(4+Math.random()*7)+"s;animation-delay:"+(Math.random()*9)+"s";st.appendChild(s);}}
+
+  var pt=document.getElementById("pt");
+  if(pt){
+    // Cherry petals — soft pink/cream
+    var petalColors=["#b87858","#d4a890","#c09080","#a06848","#e0c8b8"];
+    for(var j=0;j<12;j++){
+      var p=document.createElement("div");
+      p.className="fp";
+      var w=5+Math.random()*7;
+      p.style.cssText="left:"+(Math.random()*100)+"%;width:"+w+"px;height:"+(w*1.5)+"px;background:"+petalColors[Math.floor(Math.random()*petalColors.length)]+";animation-duration:"+(14+Math.random()*18)+"s;animation-delay:"+(Math.random()*22)+"s;transform:rotate("+(Math.random()*360)+"deg)";
+      pt.appendChild(p);
+    }
+    // Leaves — green tones, different shape and rotation direction
+    var leafColors=["#3a6632","#2d4f28","#4a7a3e","#5a8a4c"];
+    for(var k=0;k<10;k++){
+      var l=document.createElement("div");
+      l.className="fl";
+      var lw=6+Math.random()*8;
+      l.style.cssText="left:"+(Math.random()*100)+"%;width:"+lw+"px;height:"+(lw*1.6)+"px;background:"+leafColors[Math.floor(Math.random()*leafColors.length)]+";border-radius:0 70% 0 70%;animation-duration:"+(16+Math.random()*20)+"s;animation-delay:"+(Math.random()*24)+"s;transform:rotate("+(Math.random()*360)+"deg)";
+      pt.appendChild(l);
+    }
+    // Floating dust / light specks — cream, small and slow
+    for(var m=0;m<14;m++){
+      var d=document.createElement("div");
+      d.className="fd";
+      var dw=1+Math.random()*2;
+      d.style.cssText="left:"+(Math.random()*100)+"%;width:"+dw+"px;height:"+dw+"px;animation-duration:"+(20+Math.random()*26)+"s;animation-delay:"+(Math.random()*30)+"s";
+      pt.appendChild(d);
+    }
+  }
+
+  // CHEKHOV QUOTES — float rarely and randomly among the petals/leaves
+  var chekhovQuotes=[
+    {text:"Николай, давайте на сене кувыркаться", author:"А. П. Чехов"},
+    {text:"Поле. Старая, покривившаяся, давно заброшенная часовенка, возле нее колодец, большие камни, когда-то бывшие, по-видимому, могильными плитами, и старая скамья. Видна дорога в усадьбу Гаева. В стороне, возвышаясь, темнеют тополи: там начинается вишневый сад.", author:"А. П. Чехов"},
+    {text:"Хорошо-с… принесу-с… Теперь я знаю, что мне делать с моим револьвером…", author:"А. П. Чехов, Епиходов"},
+    {text:"Я страстно полюбила вас, вы образованный, можете обо всем рассуждать", author:"А. П. Чехов, Дуняша"},
+    {text:"Надо окончательно решить — время не ждет. Согласны вы отдать землю под дачи или нет? Только одно слово!", author:"А. П. Чехов, Лопахин"},
+    {text:"Имение ваше продается, а вы точно не понимаете", author:"А. П. Чехов, Лопахин"},
+    {text:"И вишневый сад и землю необходимо отдать в аренду под дачи — аукцион на носу! Поймите!", author:"А. П. Чехов, Лопахин"},
+    {text:"Я или зарыдаю, или закричу, или в обморок упаду. Не могу! Вы меня замучили!", author:"А. П. Чехов, Лопахин"},
+    {text:"Это наш знаменитый еврейский оркестр. Помнишь, четыре скрипки, флейта и контрабас", author:"А. П. Чехов, Гаев"}
+  ];
+
+  function spawnQuote(){
+    if(!pt) return;
+    var q = chekhovQuotes[Math.floor(Math.random()*chekhovQuotes.length)];
+    var el = document.createElement("div");
+    el.className = "fq";
+    el.innerHTML = "«" + q.text + "»" + "<span class='fq-author'>" + q.author + "</span>";
+
+    var isLong = q.text.length > 80;
+    var fontSize = isLong ? (13 + Math.random()*2) : (16 + Math.random()*4);
+    var widthPx = isLong ? (260 + Math.random()*60) : (180 + Math.random()*60);
+    var duration = isLong ? (30 + Math.random()*10) : (22 + Math.random()*8);
+    var leftPos = 8 + Math.random()*(84 - (widthPx/16));
+
+    el.style.cssText = "left:" + leftPos + "%;width:" + widthPx + "px;font-size:" + fontSize + "px;animation-duration:" + duration + "s;";
+    pt.appendChild(el);
+
+    setTimeout(function(){ if(el.parentNode) el.parentNode.removeChild(el); }, duration*1000 + 500);
+  }
+
+  function scheduleNextQuote(){
+    var delay = 10000 + Math.random()*10000; // 10–20 seconds
+    setTimeout(function(){
+      spawnQuote();
+      scheduleNextQuote();
+    }, delay);
+  }
+  scheduleNextQuote();
+
+  // COUNTDOWN
+  var targetDate = new Date("2026-07-25T00:00:00");
+  function updateCountdown(){
+    var now = new Date();
+    var diff = targetDate - now;
+    var dEl=document.getElementById("cd-days"), hEl=document.getElementById("cd-hours"),
+        mEl=document.getElementById("cd-mins"), sEl=document.getElementById("cd-secs");
+    if(!dEl) return;
+    if(diff <= 0){
+      dEl.textContent="00"; hEl.textContent="00"; mEl.textContent="00"; sEl.textContent="00";
+      return;
+    }
+    var days = Math.floor(diff / (1000*60*60*24));
+    var hours = Math.floor((diff % (1000*60*60*24)) / (1000*60*60));
+    var mins = Math.floor((diff % (1000*60*60)) / (1000*60));
+    var secs = Math.floor((diff % (1000*60)) / 1000);
+    dEl.textContent = String(days).padStart(2,"0");
+    hEl.textContent = String(hours).padStart(2,"0");
+    mEl.textContent = String(mins).padStart(2,"0");
+    sEl.textContent = String(secs).padStart(2,"0");
+  }
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+
+  // GALLERY — mark items that have a real image source
+  document.querySelectorAll(".gal-item img").forEach(function(img){
+    var src = img.getAttribute("src");
+    if(src && src.length > 0){
+      img.closest(".gal-item").classList.add("has-img");
+    }
+  });
+});
+</script>
+</body></html>
